@@ -1,6 +1,6 @@
 """Second, independent check of every table number.
 - weights: trap/rect by direct quadrature of hat/indicator functions; OCF10 and OCF-D by solving the
-  Lagrange systems (no closed forms); Gregory weights by the printed formulas (4.6).
+  Lagrange systems (no closed forms); second-order Gregory weights by the componentwise formulas (ocf.gregory_paper).
 - exact values: scipy.integrate.quad with weight='alg' (double precision, independent of mpmath)."""
 import mpmath as mp, json, numpy as np
 from scipy.integrate import quad

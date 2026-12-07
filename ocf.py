@@ -44,12 +44,6 @@ def w_trap(alpha, L, N):
     return c
 
 
-def w_trap_paper_CN(alpha, x, b, N):
-    """C_N exactly as printed in eq. (3.5) of the submitted paper."""
-    h = mp.mpf(b - x) / N
-    return ((b - x) ** alpha * (alpha * h + x - b) + h ** alpha * (N - 1) ** (alpha + 1)) / (alpha * (alpha + 1))
-
-
 def w_ocf10(alpha, L, N):
     """Optimal weights in W_2^(1,0)[x,b] (Hayotov-Babaev LJM 2023), by direct solve.
     min -(l, l*G1) s.t. (l, e^{-t}) = 0  ->
@@ -91,31 +85,10 @@ def w_deriv(alpha, L, N, CL=None):
     return [sol[i] for i in range(N + 1)], CL
 
 
-def w_deriv_paper(alpha, x, b, N):
-    """C^(W) exactly as printed in (3.11)-(3.13) of the submitted paper."""
-    h = mp.mpf(b - x) / N
-    M = lambda z: mp.hyp1f1(alpha, alpha + 1, z)
-    E = mp.e ** (2 * h)
-    pre = h ** alpha / (1 - E)
-    a = alpha
-    c = [pre * ((h * (E + 1) + E - 1) / (a * (a + 1)) + (M(-h) - E * M(h)) / a)]
-    for be in range(1, N):
-        t1 = (h * mp.e ** h * (be - 1) ** (a + 1) - 2 * h * (1 + E) * mp.mpf(be) ** (a + 1) + h * mp.e ** h * (be + 1) ** (a + 1)) / (a * (a + 1))
-        br = ((be + 1) ** a * (M(-h * (be + 1)) + M(h * (be + 1)))
-              - mp.e ** h * mp.mpf(be) ** a * (M(-h * be) + mp.e ** (-2 * h) * M(h * be))
-              + (be - 1) ** a * (M(-h * (be - 1)) + M(h * (be - 1)))
-              - mp.mpf(be) ** a * (1 + E) * M(-h * be))
-        c.append(pre * (t1 + mp.e ** h / a * br))
-    t1 = (h * mp.e ** h * ((1 - mp.e ** h) * mp.mpf(N) ** (a + 1) + (N - 1) ** (a + 1)) - (1 - E) * mp.mpf(N) ** a * (a * h + x - b)) / (a * (a + 1))
-    br = (mp.e ** (-b + x + 2 * h) * ((N - 1) ** a * M(-h * (N - 1)) - mp.mpf(N) ** a * M(-h * N))
-          + (N - 1) ** a * M(h * (N - 1)) - mp.mpf(N) ** a * M(h * N))
-    c.append(pre * (t1 + mp.e ** (b - x) / a * br))
-    return c
-
-
 def gregory(CL, CW, h):
-    """Effective (derivative-free) weights obtained by inserting the finite differences
-    (4.1)-(4.3) into the Hermite rule; built generically so it is valid for every N >= 2."""
+    """Second-order Gregory-type weights (first-version variant, Remark 4.2): the derivatives of the
+    Hermite rule are replaced by second-order differences; built generically, valid for every N >= 2.
+    The fourth-order variant used in the revised paper (2D-GECF, (4.2)) is in greg4.py."""
     N = len(CL) - 1
     w = list(CL)
     for i in range(N + 1):
@@ -132,7 +105,7 @@ def gregory(CL, CW, h):
 
 
 def gregory_paper(CL, CW, h):
-    """Weights exactly as printed in (4.6) (valid for N >= 5)."""
+    """Same second-order Gregory weights written componentwise (independent check of gregory(); N >= 5)."""
     N = len(CL) - 1
     t = 2 * h
     w = [None] * (N + 1)

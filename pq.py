@@ -1,4 +1,4 @@
-# Nodal comparison method (Reviewer 2, comment 2): fractional product integration with piecewise
+# Nodal comparison method: fractional product integration with piecewise
 # quadratic interpolation on pairs of cells (fractional product Simpson-type rule), N even.
 import mpmath as mp
 def w_pq(a, L, N):

@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+verify.json
+results_*.json
+!results/results_*.json

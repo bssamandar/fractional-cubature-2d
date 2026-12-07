@@ -1,4 +1,4 @@
-# Reviewer 2, comment 5: accuracy of the closed form (3.5)-(3.7) in double precision vs 30-digit values
+# accuracy of the closed form (3.6)-(3.9) in double precision vs 30-digit values
 import numpy as np, mpmath as mp, json, fastw
 from ocf import w_deriv_closed, wint
 mp.mp.dps=30

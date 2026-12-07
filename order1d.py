@@ -1,4 +1,4 @@
-# Reviewer 2, comment 1 (heuristic): 1D errors of OCF-D / GECF for smooth f on [0,1]; observed order vs 3+alpha
+# 1D errors of OCF-D / GECF for smooth f on [0,1]; observed order vs 3+alpha
 import mpmath as mp, json
 from ocf import w_deriv_closed, gregory, wint
 mp.mp.dps=30

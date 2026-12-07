@@ -1,4 +1,4 @@
-# Reviewer 2, comment 1: value of bound (4.3) vs actual error, f1=(1-t)^2(1-s)^2 on [0,1]^2, alpha1=alpha2=0.5, (x,y)=(0,0)
+# value of bound (4.4) vs actual error, f1=(1-t)^2(1-s)^2 on [0,1]^2, alpha1=alpha2=0.5, (x,y)=(0,0)
 import mpmath as mp, json
 from ocf import G1, G2p, wint, w_deriv_closed, gregory
 mp.mp.dps = 25
