@@ -87,8 +87,7 @@ def w_deriv(alpha, L, N, CL=None):
 
 def gregory(CL, CW, h):
     """Gregory-type weights of 2D-GECF ((4.2)): the derivatives of the Hermite rule are replaced by
-    second-order differences; built generically, valid for every N >= 2.
-    The fourth-order variant of Remark 4.2 is in greg4.py."""
+    second-order differences; built generically, valid for every N >= 2."""
     N = len(CL) - 1
     w = list(CL)
     for i in range(N + 1):

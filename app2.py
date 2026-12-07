@@ -23,16 +23,6 @@ def pq(a, L, N):
             w[2 * k + j] += (m[2] - (o[0] + o[1]) * m[1] + o[0] * o[1] * m[0]) / den
     return w
 
-def D4T(cw, h):
-    """D_h^T cw for the fourth-order difference matrix (5-point stencils)."""
-    N = len(cw) - 1; w = np.zeros(N + 1); c = cw / (12 * h)
-    fw = np.array([-25, 48, -36, 16, -3.]); f1 = np.array([-3, -10, 18, -6, 1.]); ce = np.array([1, -8, 0, 8, -1.])
-    w[0:5] += c[0] * fw; w[0:5] += c[1] * f1
-    w[N - 4:N + 1] += -c[N] * fw[::-1]; w[N - 4:N + 1] += -c[N - 1] * f1[::-1]
-    for i in range(2, N - 1):
-        w[i - 2:i + 3] += c[i] * ce
-    return w
-
 def weights(method, a, x):
     L = 1 - x; h = L / N
     if method == 'trap': return fastw.trap(a, L, N), None
@@ -40,7 +30,6 @@ def weights(method, a, x):
     if method == 'pq': return pq(a, L, N), None
     cw, cl = fastw.deriv(a, L, N)
     if method == 'greg2': return fastw.gregory(cl, cw, h), None
-    if method == 'greg4': return cl + D4T(cw, h), None
     return cl, cw
 
 F = lambda T, S: q1(T) * q1(S)          # integrand evaluated on the full 2D grid (separability not used)
@@ -77,7 +66,7 @@ def timeit(fn, rep):
     return r, float(np.median(ts))
 
 res = {}
-for m in ['trap', 'ocf10', 'pq', 'greg2', 'greg4', 'ocfd']:
+for m in ['trap', 'ocf10', 'pq', 'greg2', 'ocfd']:
     r, t = timeit(lambda: run(m), 20)
     res[m] = dict(err=float(np.max(abs(r - U))), time=t)
 for mm in [10, 13, 17]:
