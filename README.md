@@ -60,3 +60,7 @@ CPU times depend on the machine; QMC results depend on the scrambling seed.
 ## License
 
 MIT (see `LICENSE`).
+
+## FracCub2D (GUI)
+
+The `DGU_uchun/` folder contains FracCub2D, a desktop program with a graphical interface based on the same formulas (see `DGU_uchun/README.md`, in Uzbek).
